@@ -27,7 +27,9 @@ The demo and tests use an artificial repeating character sequence generated in m
 
 ## Reproducible homeostasis pilot
 
-In a five-seed synthetic character-sequence experiment, I compared a fixed threshold with a lower fixed threshold and an adaptive threshold. Adaptive thresholding reduced mean dorsal silence from 40.16% to 19.77%, but mean prediction accuracy decreased from 24.06% to 21.41% and log loss increased from 2.3709 to 2.9867 bits per character. Activity regulation did not demonstrate improved learning under these conditions.
+In a synthetic character-sequence experiment with five paired seeds, I compared a fixed threshold with a lower fixed threshold and an adaptive threshold. Adaptive thresholding reduced epoch-8 mean dorsal silence from 40.16% to 19.77% (a reduction in all five seeds), but mean prediction accuracy decreased from 24.06% to 21.41% and log loss increased from 2.3709 to 2.9867 bits per character. The adaptive threshold reached its lower bound in all five seeds.
+
+All three conditions had worse final mean log loss than the uniform predictor (2 bits per character; 25% accuracy). A smoothed bigram trained on the same cycle reached 0.0332 bits per character and 100% accuracy. The evaluation used phase-shifted instances of the same artificial grammar, so reducing spike silence did not demonstrate improved learning or language generalization.
 
 [Measured results, limitations and reproduction commands](experiments/homeostasis/RESULTS.md).
 
